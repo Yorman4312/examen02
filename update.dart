@@ -61,14 +61,19 @@ void modificarPelicula() {
 
   // Modificar año
   final int anioActual = DateTime.now().year;
-  stdout.write('Nuevo año [${pelicula['anio']}]: ');
-  final inputAnio = stdin.readLineSync()?.trim() ?? '';
-  if (inputAnio.isNotEmpty) {
+  while (true) {
+    stdout.write('Nuevo año [${pelicula['anio']}]: ');
+    final inputAnio = stdin.readLineSync()?.trim() ?? '';
+
+    // El usuario presionó Enter: mantener valor actual
+    if (inputAnio.isEmpty) break;
+
     final nuevoAnio = int.tryParse(inputAnio);
     if (nuevoAnio != null && nuevoAnio >= 1888 && nuevoAnio <= anioActual) {
       pelicula['anio'] = nuevoAnio;
+      break;
     } else {
-      print('⚠ Año inválido. Se mantiene el valor anterior.');
+      print('⚠ Año inválido. Ingrese un año entre 1888 y $anioActual, o presione Enter para mantener el valor actual.');
     }
   }
 
